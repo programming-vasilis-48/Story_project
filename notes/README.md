@@ -8,17 +8,29 @@ This repository contains the code for the Story-Switch application, a collaborat
 .
 ├── README.md                           # This file
 ├── run_all_tests.py                    # Main test runner for all components
-├── test_llm_api.py                     # Test for LLM API connection
-├── test_tts.py                         # Test for Text-to-Speech functionality
-├── test_speech_recognition_direct.py   # Test for Speech Recognition using Sennheiser mic
-├── test_vision_au_direct.py            # Test for Vision/AU Detection using PyFeat
-├── test_vision_only.py                 # Standalone Vision test (no speech)
-├── install_dependencies.sh             # Script to install all dependencies
-├── install_pyfeat_deps.sh              # Script to install PyFeat dependencies
-├── install_speech_recognition_deps.sh  # Script to install speech recognition deps
-├── configure_sennheiser_mic.sh         # Script to configure the Sennheiser mic
-├── check_sennheiser_mic.sh             # Script to check the Sennheiser mic
-├── test_sennheiser_mic.sh              # Script to test the Sennheiser mic
+├── modules/                            # Main modules directory
+│   ├── llm_api/                        # LLM API integration
+│   │   ├── __init__.py
+│   │   └── llm_client.py               # Client for LLM API calls
+│   │
+│   ├── mic_to_text/                    # Microphone input and speech recognition
+│   │   ├── __init__.py
+│   │   └── speech_recognizer.py        # Speech recognition functionality
+│   │
+│   ├── text_to_speech/                 # Text-to-speech conversion
+│   │   ├── __init__.py
+│   │   └── tts_engine.py               # TTS engine implementation
+│   │
+│   ├── visual_au_detection/            # Visual Action Unit and Emotion Detection
+│   │   ├── __init__.py
+│   │   └── live_vision_au_save.py      # Live vision with AU detection
+│   │
+│   └── __init__.py                     # Main modules package
+│
+├── images/                             # Test images for facial analysis
+│   ├── black_man_smiling.jpg
+│   └── small_smile_man.jpg
+│
 ├── requirements.txt                    # Python dependencies
 ├── src/                                # ROS workspace source directory
 │   └── story_switch/                   # ROS package for the Story-Switch application
@@ -35,7 +47,6 @@ This repository contains the code for the Story-Switch application, a collaborat
 │           ├── test_llm_client.py      # Test for LLM client
 │           └── utils/                  # Utility modules
 │               └── llm_client.py       # LLM client implementation
-├── old_face_detection_for_confusion/   # Reference implementation for face detection
 └── story_switch_plan.md                # Project plan
 ```
 
@@ -105,6 +116,38 @@ The repository includes several test scripts to verify the functionality of diff
 ./test_vision_au_direct.py          # Test Vision/AU Detection
 ./test_vision_only.py               # Test Vision (no speech)
 ```
+
+3. Run the Visual AU Detection module:
+
+```bash
+./run_visual_au_detection.py        # Run Visual AU Detection
+```
+
+## Modules
+
+The project is organized into modular components:
+
+### Visual AU Detection
+
+The Visual AU Detection module provides functionality for detecting faces, facial action units (AUs), and emotions using computer vision techniques. It uses the PyFeat library for facial analysis.
+
+To run the visual AU detection:
+
+```bash
+./run_visual_au_detection.py --output-dir /path/to/output
+```
+
+### LLM API
+
+The LLM API module provides functionality for making API calls to Large Language Models.
+
+### Text-to-Speech
+
+The Text-to-Speech module provides functionality for converting text to speech.
+
+### Microphone to Text
+
+The Microphone to Text module provides functionality for capturing audio from a microphone and converting it to text using speech recognition.
 
 ## Deployment to QTrobot
 
