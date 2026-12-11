@@ -33,3 +33,6 @@ slurm_logs/
 # --- OS-specific ---
 .DS_Store
 Thumbs.db
+# --- Experiment data (participant videos and logs are never committed) ---
+logs/
+*.mp4
